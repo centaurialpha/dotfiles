@@ -26,7 +26,7 @@ body {
   box-sizing: border-box;
   background:
     linear-gradient(rgba(10, 10, 10, 0.3), rgba(10, 10, 10, 0.3)),
-    url("file:///home/gabox/.local/share/wallpapers/current") center / cover;
+    url("wallpapers/current") center / cover;
 }
 main, .panel {
   width: 380px;
@@ -181,7 +181,7 @@ body:has(> aside) {
      the boot text (x 76 of 1920) to the girl (x 1900), centered at x 988
      (91.48vh); center it in the free area, both ends trim a bit */
   background:
-    url("file:///home/gabox/.local/share/wallpapers/wallhaven-vp2mll_1920x1080.png")
+    url("wallpapers/wallhaven-vp2mll_1920x1080.png")
       calc(50vw - 150px - 91.48vh) center / auto 100% no-repeat,
     #626276;
 }

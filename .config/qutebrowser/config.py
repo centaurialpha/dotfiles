@@ -72,8 +72,11 @@ def write_bookmarks_script(urls_file: Path, target: Path) -> None:
 bookmarks_file = HERE / "bookmarks" / "urls"
 if not WORK_PROFILE and bookmarks_file.exists():
     write_bookmarks_script(bookmarks_file, HERE / "bookmarks.js")
-c.url.start_pages = [start_page.as_uri()]
-c.url.default_page = start_page.as_uri()
+# Served by qutebrowser-start.service: from file:// the service workers of the
+# opened sites fail their first fetch
+start_url = f"http://127.0.0.1:8765/{start_page.name}"
+c.url.start_pages = [start_url]
+c.url.default_page = start_url
 c.auto_save.session = True
 c.session.lazy_restore = True
 c.confirm_quit = ["downloads"]
@@ -104,7 +107,7 @@ c.content.cookies.accept = "no-3rdparty"
 c.content.autoplay = False
 c.content.notifications.enabled = "ask"
 c.content.geolocation = "ask"
-c.content.pdfjs = True
+c.content.pdfjs = False
 # Lets "copy" buttons on GitHub and docs reach the clipboard
 c.content.javascript.clipboard = "access-paste"
 c.input.insert_mode.auto_load = True
