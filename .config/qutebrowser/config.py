@@ -107,7 +107,16 @@ c.content.cookies.accept = "no-3rdparty"
 c.content.autoplay = False
 c.content.notifications.enabled = "ask"
 c.content.geolocation = "ask"
-c.content.pdfjs = False
+# "always" answers go to autoconfig.yml, which is not loaded, so they live here
+config.set("content.notifications.enabled", True, "https://meet.google.com")
+config.set(
+    "content.register_protocol_handler",
+    True,
+    "https://mail.google.com?extsrc=mailto&url=%25s",
+)
+# Needs the pdf.js legacy build in ~/.local/share/qutebrowser/pdfjs, the Arch
+# pdfjs package is too new for QtWebEngine
+c.content.pdfjs = True
 # Lets "copy" buttons on GitHub and docs reach the clipboard
 c.content.javascript.clipboard = "access-paste"
 c.input.insert_mode.auto_load = True
@@ -288,6 +297,7 @@ config.bind(",p", f"spawn --userscript {QUTE_RBW}")
 config.bind(",P", f"spawn --userscript {QUTE_RBW} --password-only")
 config.bind(",c", "spawn --detach firefox {url}")
 config.bind(",r", "spawn --userscript readability")
+config.bind(",z", f"spawn --userscript {HERE / 'userscripts' / 'zathura-pdf'}")
 # tmux-style tab prefix, replaces the default <Ctrl-a> (navigate increment)
 config.unbind("<Ctrl-a>")
 config.bind("<Ctrl-a>n", "tab-next")

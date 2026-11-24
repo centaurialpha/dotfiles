@@ -31,6 +31,10 @@ thunar
 gnome-keyring
 xdg-desktop-portal-gtk
 imagemagick
+zathura
+zathura-pdf-mupdf
+# OCR language mupdf pulls in, avoids the provider prompt
+tesseract-data-spa
 
 # audio and media
 pavucontrol

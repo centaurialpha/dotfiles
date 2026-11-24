@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""
+Open the PDF shown by pdf.js in zathura
+"""
+
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from urllib.parse import (
+    parse_qs,
+    urlparse,
+)
+
+
+def qute(command: str) -> None:
+    """
+    Send a command to qutebrowser through its FIFO
+    """
+    with open(os.environ["QUTE_FIFO"], "w") as fifo:
+        fifo.write(command + "\n")
+
+
+def pdf_path(url: str) -> Path | None:
+    """
+    Find the temp file behind a qute://pdfjs viewer URL
+    """
+    parsed = urlparse(url)
+    if parsed.scheme == "file":
+        return Path(parsed.path)
+    if not url.startswith("qute://pdfjs/"):
+        return None
+    filename = parse_qs(parsed.query).get("filename", [""])[0]
+    if not filename:
+        return None
+    # qutebrowser keeps pdf.js files in its temp download dir until it quits
+    tmp = Path(tempfile.gettempdir())
+    return next(tmp.glob(f"qutebrowser-downloads-*/{filename}"), None)
+
+
+def main() -> None:
+    """
+    Spawn zathura detached or report why it can't
+    """
+    path = pdf_path(os.environ["QUTE_URL"])
+    if path is None or not path.exists():
+        qute("message-error 'zathura-pdf: no PDF in this tab'")
+        return
+    if shutil.which("zathura") is None:
+        qute("message-error 'zathura-pdf: zathura is not installed'")
+        return
+    subprocess.Popen(["zathura", str(path)], start_new_session=True)
+
+
+if __name__ == "__main__":
+    main()

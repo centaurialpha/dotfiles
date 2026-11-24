@@ -1,6 +1,8 @@
 #!/bin/sh
-# Pick a qutebrowser profile with dmenu
+# Pick a qutebrowser profile with dmenu. With a URL (default browser, see
+# ~/.local/share/applications/qb-pick.desktop) it opens it in that profile.
+# --untrusted-args: a link can't pass itself off as a qutebrowser flag.
 case $(printf 'personal\nwork\n' | dmenu -i -p profile) in
-    personal) exec qutebrowser ;;
-    work) exec qb-work ;;
+    personal) exec qutebrowser ${1:+--untrusted-args} "$@" ;;
+    work) exec qb-work ${1:+--untrusted-args} "$@" ;;
 esac
