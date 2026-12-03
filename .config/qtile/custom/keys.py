@@ -118,6 +118,24 @@ def _media_keys() -> list[Key]:
         ),
         Key(
             [],
+            "XF86MonBrightnessUp",
+            lazy.spawn("brightnessctl -q -c backlight set 5%+"),
+            desc="Brightness up",
+        ),
+        Key(
+            [],
+            "XF86MonBrightnessDown",
+            lazy.spawn("brightnessctl -q -c backlight set 5%-"),
+            desc="Brightness down",
+        ),
+        Key([], "XF86AudioPlay", lazy.spawn("playerctl play-pause"), desc="Play/pause"),
+        Key([], "XF86AudioNext", lazy.spawn("playerctl next"), desc="Next track"),
+        Key(
+            [], "XF86AudioPrev", lazy.spawn("playerctl previous"), desc="Previous track"
+        ),
+        Key([MOD, "shift"], "x", lazy.spawn("slock"), desc="Lock screen"),
+        Key(
+            [],
             "Print",
             lazy.spawn(screenshot("-s"), shell=True),
             desc="Screenshot region",
