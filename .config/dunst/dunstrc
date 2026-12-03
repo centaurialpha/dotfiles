@@ -32,13 +32,11 @@
 [urgency_low]
     background = "#1a1a1a"
     foreground = "#9a9a9a"
-    frame_color = "#555555"
     timeout = 4
 
 [urgency_normal]
     background = "#1a1a1a"
     foreground = "#e8e8e8"
-    frame_color = "#1270a8"
     timeout = 10
 
 [urgency_critical]
@@ -46,5 +44,4 @@
     background = "#1a1a1a"
     foreground = "#e8e8e8"
     format = "<b><span foreground='#e46876'>%s</span></b>\n%b"
-    frame_color = "#e46876"
     timeout = 0
