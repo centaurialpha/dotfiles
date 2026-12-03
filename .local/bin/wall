@@ -1,0 +1,6 @@
+#!/bin/bash
+dir=~/.local/share/wallpapers
+file=${1:-$(find "$dir" -maxdepth 1 -type f \( -name '*.png' -o -name '*.jpg' \) | shuf -n 1)}
+[ -f "$file" ] || { echo "wall: no wallpaper found" >&2; exit 1; }
+ln -sf "$(realpath "$file")" "$dir/current"
+feh --no-fehbg --bg-fill "$dir/current"

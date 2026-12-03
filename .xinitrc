@@ -14,7 +14,7 @@ eval "$(gnome-keyring-daemon --start --components=secrets)"
 export SSH_AUTH_SOCK
 
 ~/.local/bin/monitor-setup
-feh --bg-fill ~/.local/share/wallpapers/current &
+feh --no-fehbg --bg-fill ~/.local/share/wallpapers/current 2>/dev/null || wall &
 picom -b
 dunst &
 

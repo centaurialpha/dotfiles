@@ -10,3 +10,5 @@ __pycache__/
 .config/mpv/camara.m3u
 .config/wm
 .gitconfig-invera
+
+.local/share/wallpapers/current
