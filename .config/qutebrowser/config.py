@@ -16,8 +16,8 @@ if TYPE_CHECKING:
 config: ConfigAPI = globals()["config"]
 c: ConfigContainer = globals()["c"]
 
-# Settings changed from the UI stay out; this file is the only source
-config.load_autoconfig(False)
+# Load per-site toggles saved with :config-cycle -p; config.py wins for global values
+config.load_autoconfig(True)
 
 BG = "#0a0a0a"
 SURFACE = "#1a1a1a"
@@ -107,6 +107,13 @@ c.content.cookies.accept = "no-3rdparty"
 c.content.autoplay = False
 c.content.notifications.enabled = "ask"
 c.content.geolocation = "ask"
+
+c.qt.args = [
+    "enable-gpu-rasterization",
+    "ignore-gpu-blocklist",
+    "enable-zero-copy",
+]
+
 # "always" answers go to autoconfig.yml, which is not loaded, so they live here
 config.set("content.notifications.enabled", True, "https://meet.google.com")
 config.set(
@@ -121,9 +128,9 @@ c.content.pdfjs = True
 c.content.javascript.clipboard = "access-paste"
 c.input.insert_mode.auto_load = True
 
-# Ask sites for dark theme, never force it
-c.colors.webpage.preferred_color_scheme = "dark"
-c.colors.webpage.bg = BG
+# Follow the system color scheme, never force it
+c.colors.webpage.preferred_color_scheme = "auto"
+c.colors.webpage.bg = "white"
 
 # Fonts
 c.fonts.default_family = "Input Mono"
@@ -150,7 +157,7 @@ c.completion.shrink = True
 c.hints.chars = "asdfghjkl"
 c.hints.border = "none"
 c.hints.padding = {"top": 1, "bottom": 1, "left": 3, "right": 3}
-c.scrolling.smooth = True
+c.scrolling.smooth = False
 
 # Colors
 c.colors.statusbar.normal.bg = BG
