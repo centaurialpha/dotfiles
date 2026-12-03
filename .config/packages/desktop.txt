@@ -21,6 +21,7 @@ cava
 # desktop tools
 picom
 dunst
+xss-lock
 feh
 nsxiv
 scrot
