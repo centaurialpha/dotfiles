@@ -106,6 +106,7 @@ def _laptop_top() -> list[_Widget]:
         widget.Spacer(),
         *make_display(),
         *make_battery(notify=True),
+        *make_tray(),
     ]
 
 
