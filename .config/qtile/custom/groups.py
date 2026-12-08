@@ -1,3 +1,5 @@
+import re
+
 from libqtile.config import (
     DropDown,
     Group,
@@ -8,7 +10,11 @@ from libqtile.core.manager import Qtile
 
 # Spotify sets WM_CLASS late, which is why there is also the move_spotify hook
 MUSIC_APPS = (Match(wm_class="spotify"), Match(wm_class="spotifast"))
-BROWSER = Match(wm_class="qutebrowser")
+BROWSER = Match(
+    wm_class=re.compile(
+        r"^(qutebrowser|chromium|firefox|librewolf|zen|brave-browser|google-chrome)$"
+    )
+)
 
 # With two screens, the laptop always shows this group
 LAPTOP_GROUP = "media"

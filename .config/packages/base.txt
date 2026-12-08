@@ -60,7 +60,6 @@ fzf
 ripgrep
 jq
 zoxide
-tree
 btop
 lsof
 strace

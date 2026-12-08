@@ -16,7 +16,7 @@ oxker-bin
 qemu-desktop
 
 # tools
-httpie
+xh
 bruno-bin
 just
 tokei

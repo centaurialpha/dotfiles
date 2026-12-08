@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Arch Dark",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [10, 10, 10],
+      "frame_inactive": [10, 10, 10],
+      "frame_incognito": [10, 10, 10],
+      "frame_incognito_inactive": [10, 10, 10],
+      "toolbar": [26, 26, 26],
+      "tab_text": [232, 232, 232],
+      "tab_background_text": [136, 136, 136],
+      "tab_background_text_inactive": [136, 136, 136],
+      "bookmark_text": [232, 232, 232],
+      "toolbar_button_icon": [232, 232, 232],
+      "toolbar_text": [232, 232, 232],
+      "omnibox_background": [10, 10, 10],
+      "omnibox_text": [232, 232, 232],
+      "ntp_background": [10, 10, 10],
+      "ntp_text": [232, 232, 232],
+      "ntp_link": [127, 180, 202],
+      "button_background": [18, 112, 168]
+    },
+    "properties": {
+      "ntp_background_alignment": "bottom"
+    }
+  }
+}

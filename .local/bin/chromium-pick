@@ -1,0 +1,5 @@
+#!/bin/sh
+case $(printf 'personal\nwork\n' | dmenu -i -p profile) in
+    personal) exec chromium --profile-directory="Profile 1" ${1:+--} "$@" ;;
+    work) exec chromium --profile-directory=Default ${1:+--} "$@" ;;
+esac

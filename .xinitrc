@@ -17,7 +17,6 @@ export SSH_AUTH_SOCK
 feh --no-fehbg --bg-fill ~/.local/share/wallpapers/current 2>/dev/null || wall &
 picom -b
 dunst &
-xss-lock -- slock &
 
 bar_pids=()
 case "$WM" in
