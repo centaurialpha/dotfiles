@@ -15,7 +15,7 @@ from custom.widgets.blocks import (
 )
 
 GATUS_URL = "http://uptime.home"
-HEMARA_GROUPS = ("Producción", "Preproducción")
+HEMARA_GROUPS = ("Producción",)
 HEMARA_ICON = "\ued20"
 
 
