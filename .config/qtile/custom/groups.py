@@ -25,12 +25,12 @@ def build_groups() -> list[Group]:
         Group(name="dev", label="\ued95"),
         Group(name="browser", label="\uebc6", matches=[BROWSER]),
         Group(name="slack", label="\uec93", matches=[Match(wm_class="slack")]),
-        Group(name="spotify", label="\uecad", matches=list(MUSIC_APPS)),
         Group(
             name="claude",
             label="\ued05",
-            matches=[Match(wm_class="com.anthropic.Claude")],
+            matches=[Match(wm_class="com.anthropic.Claude"), Match(wm_class="orca")],
         ),
+        Group(name="spotify", label="\uecad", matches=list(MUSIC_APPS)),
         Group(name="media", label="\uede8", matches=[Match(wm_class="webcam")]),
         ScratchPad(
             "scratchpad",
