@@ -2,14 +2,8 @@
 xorg-server
 xorg-xinit
 xorg-xrandr
-xorg-xsetroot
-xorg-xwd
-xorg-server-xephyr
-arandr
-mesa-utils
-vulkan-tools
 
-# qtile and its optional widget deps
+# qtile and its widget deps
 qtile
 qtile-extras
 python-dbus-fast
@@ -21,40 +15,26 @@ cava
 # desktop tools
 picom
 dunst
+libnotify
 feh
 nsxiv
 scrot
 xclip
 xdotool
 j4-dmenu-desktop
-thunar
 gnome-keyring
-xdg-desktop-portal-gtk
-imagemagick
-zathura
-zathura-pdf-mupdf
-# OCR language mupdf pulls in, avoids the provider prompt
-tesseract-data-spa
-
-# audio and media
 pavucontrol
-helvum
 playerctl
-mpv
-yt-dlp
-spotifast-bin
-recordly-bin
-zapfast-bin
 
-# browsers
-firefox
-qutebrowser
-python-adblock
-python-readability-lxml
+# browser
+chromium
 
 # fonts
 ttc-iosevka
 ttf-input
 ttf-nerd-fonts-symbols-mono
-noto-fonts-cjk
 noto-fonts-emoji
+
+# suckless build deps
+libxft
+libxinerama

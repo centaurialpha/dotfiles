@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Install packages for this machine: base, desktop, dev plus <machine>.txt
-# Usage: install.sh [machine]   (machine autodetected from DMI when omitted)
+# Install packages for this machine: base, desktop, extra, dev plus <machine>.txt
+# Usage: install.sh [--minimal] [machine]   (--minimal skips extra and dev, machine autodetected from DMI when omitted)
 set -euo pipefail
 
 dir=$(dirname "$(readlink -f "$0")")
@@ -35,10 +35,14 @@ add_pritunl_repo() {
     printf '\n[pritunl]\nServer = https://repo.pritunl.com/unstable/pacman\n' | sudo tee -a /etc/pacman.conf >/dev/null
 }
 
+minimal=false
+[[ ${1:-} == --minimal ]] && { minimal=true; shift; }
+
 machine=${1:-$(detect_machine)}
 echo "machine: $machine"
 
-lists=("$dir/base.txt" "$dir/desktop.txt" "$dir/dev.txt")
+lists=("$dir/base.txt" "$dir/desktop.txt")
+$minimal || lists+=("$dir/extra.txt" "$dir/dev.txt")
 [[ -f "$dir/$machine.txt" ]] && lists+=("$dir/$machine.txt")
 
 [[ "$machine" == asus ]] && add_pritunl_repo

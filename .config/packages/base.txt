@@ -3,50 +3,28 @@ base
 base-devel
 linux
 linux-firmware
-linux-headers
 grub
 efibootmgr
-os-prober
-dosfstools
-mtools
 sudo
-plymouth
-kmscon
-terminus-font
 pacman-contrib
-reflector
 power-profiles-daemon
-cpupower
 brightnessctl
-usbutils
-dmidecode
 
 # network
 dhcpcd
 iwd
 openresolv
 openssh
-bind
-openbsd-netcat
-tcpdump
 tailscale
-wireguard-tools
-sshfs
-rsync
-wget
 
-# audio and bluetooth
+# audio
 pipewire
 pipewire-alsa
-pipewire-audio
 pipewire-pulse
-alsa-utils
-bluez
-bluez-utils
+wireplumber
 
 # shell and cli
 fish
-dash
 tmux
 neovim
 less
@@ -54,29 +32,7 @@ git
 git-delta
 lazygit
 yadm
-bat
 eza
 fzf
-ripgrep
-jq
 zoxide
 btop
-lsof
-strace
-inotify-tools
-tinyxxd
-testdisk
-zip
-unzip
-unrar
-rbw
-timew
-dooit
-dooit-extras
-leaf-markdown-viewer-bin
-rmcl-bin
-
-# file manager
-yazi
-ueberzugpp
-poppler

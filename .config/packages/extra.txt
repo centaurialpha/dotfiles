@@ -1,0 +1,86 @@
+# system
+linux-headers
+os-prober
+dosfstools
+mtools
+plymouth
+kmscon
+terminus-font
+reflector
+cpupower
+usbutils
+dmidecode
+
+# network
+bind
+openbsd-netcat
+tcpdump
+wireguard-tools
+sshfs
+rsync
+wget
+
+# audio and bluetooth
+pipewire-audio
+alsa-utils
+bluez
+bluez-utils
+
+# shell and cli
+dash
+bat
+ripgrep
+jq
+lsof
+strace
+inotify-tools
+tinyxxd
+testdisk
+zip
+unzip
+unrar
+rbw
+timew
+dooit
+dooit-extras
+leaf-markdown-viewer-bin
+rmcl-bin
+
+# file manager
+yazi
+ueberzugpp
+poppler
+
+# xorg
+xorg-xsetroot
+xorg-xwd
+xorg-server-xephyr
+arandr
+mesa-utils
+vulkan-tools
+
+# desktop tools
+thunar
+xdg-desktop-portal-gtk
+imagemagick
+zathura
+zathura-pdf-mupdf
+# OCR language mupdf pulls in, avoids the provider prompt
+tesseract-data-spa
+
+# audio and media
+helvum
+mpv
+yt-dlp
+spotifast-bin
+recordly-bin
+zapfast-bin
+
+# browsers
+firefox
+qutebrowser
+python-adblock
+python-readability-lxml
+
+# fonts
+noto-fonts-cjk
