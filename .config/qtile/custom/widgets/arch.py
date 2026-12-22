@@ -18,8 +18,9 @@ UPGRADE_COMMAND = "st -e sh -c 'sudo pacman -Syu; read -p \"Press Enter to close
 # arch.svg lives at the config root, two levels above custom/widgets/
 ARCH_LOGO = Path(__file__).resolve().parents[2] / "arch.svg"
 ARCH_BLUE = "#1793d1"
-LAUNCHER = 'j4-dmenu-desktop --no-generic -x --dmenu="dmenu -i" --usage-log=' + str(
-    Path.home() / ".cache/j4-dmenu-desktop.log"
+LAUNCHER = (
+    'j4-dmenu-desktop --no-generic -x --term=st --dmenu="dmenu -i" --usage-log='
+    + str(Path.home() / ".cache/j4-dmenu-desktop.log")
 )
 
 ARCH_UPDATES_COLOUR = "#ffa066"
