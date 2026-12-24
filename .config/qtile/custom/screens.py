@@ -11,8 +11,8 @@ from custom.theme import (
     TEXT_FONT,
     colors,
 )
+from custom.widgets.agents import make_agents
 from custom.widgets.arch import make_arch
-from custom.widgets.claude import make_claude
 from custom.widgets.core import (
     make_clock,
     make_display,
@@ -77,7 +77,7 @@ def _primary_top() -> list[_Widget]:
         *make_picom(),
         *make_dnd(),
         *make_docker(),
-        *make_claude(),
+        *make_agents(),
         *laptop_only,
         *make_music(),
         *make_volume(),
