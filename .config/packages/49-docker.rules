@@ -1,0 +1,11 @@
+// Start and stop docker from the bar without a password
+polkit.addRule(function(action, subject) {
+    var unit = action.lookup("unit");
+    var verb = action.lookup("verb");
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+        (unit == "docker.service" || unit == "docker.socket") &&
+        (verb == "start" || verb == "stop") &&
+        subject.active && subject.isInGroup("docker")) {
+        return polkit.Result.YES;
+    }
+});

@@ -71,9 +71,10 @@ grep -hvE '^\s*(#|$)' "${lists[@]}" | sort -u | paru -Syu --needed -
 
 sudo systemctl enable dhcpcd iwd tlp tlp-pd sshd systemd-timesyncd tailscaled paccache.timer
 
-if $work; then
-    sudo systemctl enable docker.socket pritunl-client
+$work && sudo systemctl enable pritunl-client
+if pacman -Q docker &>/dev/null; then
     sudo usermod -aG docker "$USER"
+    sudo install -Dm644 "$dir/49-docker.rules" /etc/polkit-1/rules.d/49-docker.rules
 fi
 
 uv tool install ruff
