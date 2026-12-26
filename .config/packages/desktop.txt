@@ -30,8 +30,8 @@ playerctl
 chromium
 
 # fonts
+otf-hermit-nerd
 ttc-iosevka
-ttf-iosevkaterm-nerd
 ttf-input
 ttf-nerd-fonts-symbols-mono
 noto-fonts-emoji
