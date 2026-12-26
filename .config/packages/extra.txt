@@ -4,7 +4,6 @@ os-prober
 dosfstools
 mtools
 plymouth
-kmscon
 terminus-font
 reflector
 cpupower
@@ -17,7 +16,6 @@ openbsd-netcat
 tcpdump
 wireguard-tools
 sshfs
-rsync
 wget
 
 # audio and bluetooth
@@ -29,8 +27,6 @@ bluez-utils
 # shell and cli
 dash
 bat
-ripgrep
-jq
 lsof
 strace
 inotify-tools

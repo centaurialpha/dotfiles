@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install packages for this machine: base, desktop, extra, dev plus <machine>.txt
-# Usage: install.sh [--minimal] [machine]   (--minimal skips extra and dev, machine autodetected from DMI when omitted)
+# Usage: install.sh [--minimal] [--work] [machine]   (--minimal skips extra and dev, --work adds work.txt, machine autodetected from DMI when omitted)
 set -euo pipefail
 
 dir=$(dirname "$(readlink -f "$0")")
@@ -35,22 +35,49 @@ add_pritunl_repo() {
     printf '\n[pritunl]\nServer = https://repo.pritunl.com/unstable/pacman\n' | sudo tee -a /etc/pacman.conf >/dev/null
 }
 
+pin_xcffib() {
+    grep -qE '^IgnorePkg.*python-xcffib' /etc/pacman.conf && return
+    sudo pacman -Sy --noconfirm
+    sudo pacman -U --noconfirm https://archive.archlinux.org/packages/p/python-xcffib/python-xcffib-1.10.0-1-any.pkg.tar.zst
+    sudo sed -i '0,/^\[options\]/s//[options]\nIgnorePkg = python-xcffib/' /etc/pacman.conf
+}
+
 minimal=false
-[[ ${1:-} == --minimal ]] && { minimal=true; shift; }
+work=false
+while [[ ${1:-} == --* ]]; do
+    case "$1" in
+        --minimal) minimal=true ;;
+        --work) work=true ;;
+        *) echo "unknown option: $1" >&2; exit 1 ;;
+    esac
+    shift
+done
 
 machine=${1:-$(detect_machine)}
-echo "machine: $machine"
+[[ "$machine" == asus ]] && work=true
+echo "machine: $machine, work: $work"
 
 lists=("$dir/base.txt" "$dir/desktop.txt")
 $minimal || lists+=("$dir/extra.txt" "$dir/dev.txt")
 [[ -f "$dir/$machine.txt" ]] && lists+=("$dir/$machine.txt")
 
-[[ "$machine" == asus ]] && add_pritunl_repo
+$work && lists+=("$dir/work.txt")
+
+$work && add_pritunl_repo
+pin_xcffib
 install_paru
 
-grep -hvE '^\s*(#|$)' "${lists[@]}" | paru -Syu --needed -
+grep -hvE '^\s*(#|$)' "${lists[@]}" | sort -u | paru -Syu --needed -
 
 sudo systemctl enable dhcpcd iwd power-profiles-daemon sshd systemd-timesyncd tailscaled paccache.timer
+
+if $work; then
+    sudo systemctl enable docker pritunl-client
+    sudo usermod -aG docker "$USER"
+fi
+
+uv tool install ruff
+uv tool install ty
 
 fish_path=$(command -v fish)
 [[ "$(getent passwd "$USER" | cut -d: -f7)" == "$fish_path" ]] || chsh -s "$fish_path"

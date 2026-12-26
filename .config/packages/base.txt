@@ -5,6 +5,9 @@ linux
 linux-firmware
 grub
 efibootmgr
+cryptsetup
+zram-generator
+kmscon
 sudo
 pacman-contrib
 power-profiles-daemon
@@ -15,11 +18,13 @@ dhcpcd
 iwd
 openresolv
 openssh
+rsync
 tailscale
 
 # audio
 pipewire
 pipewire-alsa
+pipewire-jack
 pipewire-pulse
 wireplumber
 
@@ -35,4 +40,9 @@ yadm
 eza
 fzf
 zoxide
+jq
+ripgrep
+uv
+nodejs
+npm
 btop

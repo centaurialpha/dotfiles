@@ -1,0 +1,13 @@
+pritunl-client
+slack-desktop
+slk
+claude-desktop
+aws-cli
+aws-session-manager-plugin
+kubectl
+k9s
+
+# containers
+docker
+docker-buildx
+docker-compose
