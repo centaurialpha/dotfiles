@@ -2,6 +2,7 @@
 clang
 ccache
 jdk25-openjdk
+libatomic
 pnpm
 yarn
 lua-language-server
