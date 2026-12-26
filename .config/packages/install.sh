@@ -69,10 +69,10 @@ install_paru
 
 grep -hvE '^\s*(#|$)' "${lists[@]}" | sort -u | paru -Syu --needed -
 
-sudo systemctl enable dhcpcd iwd power-profiles-daemon sshd systemd-timesyncd tailscaled paccache.timer
+sudo systemctl enable dhcpcd iwd tlp tlp-pd sshd systemd-timesyncd tailscaled paccache.timer
 
 if $work; then
-    sudo systemctl enable docker pritunl-client
+    sudo systemctl enable docker.socket pritunl-client
     sudo usermod -aG docker "$USER"
 fi
 

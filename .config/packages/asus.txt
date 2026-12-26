@@ -1,4 +1,6 @@
 # hardware
+amd-ucode
 vulkan-radeon
+linux-headers
 v4l2loopback-dkms
 gphoto2

@@ -8,7 +8,8 @@ zram-generator
 kmscon
 sudo
 pacman-contrib
-power-profiles-daemon
+tlp
+tlp-pd
 brightnessctl
 
 # network

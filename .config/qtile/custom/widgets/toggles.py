@@ -107,11 +107,11 @@ POWER_ICONS = {
 }
 POWER_PROFILES_PATH = "/org/freedesktop/UPower/PowerProfiles"
 POWER_TOGGLE = (
-    "sh -c 'case $(powerprofilesctl get) in"
-    " balanced) powerprofilesctl set performance 2>/dev/null"
-    " || powerprofilesctl set power-saver;;"
-    " performance) powerprofilesctl set power-saver;;"
-    " *) powerprofilesctl set balanced;; esac'"
+    "sh -c 'case $(tlpctl get) in"
+    " balanced) tlpctl set performance 2>/dev/null"
+    " || tlpctl set power-saver;;"
+    " performance) tlpctl set power-saver;;"
+    " *) tlpctl set balanced;; esac'"
 )
 
 
@@ -122,7 +122,7 @@ def power_icon(profile: str) -> str:
 
 def power_status() -> str:
     result = subprocess.run(
-        ["powerprofilesctl", "get"], check=False, capture_output=True, text=True
+        ["tlpctl", "get"], check=False, capture_output=True, text=True
     )
     return power_icon(result.stdout.strip())
 
