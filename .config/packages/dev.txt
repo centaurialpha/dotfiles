@@ -1,11 +1,9 @@
 # toolchains
 clang
 ccache
-rust
 jdk25-openjdk
 yarn
 lua-language-server
-tree-sitter-cli
 
 # containers and vms
 docker

@@ -33,7 +33,6 @@ inotify-tools
 tinyxxd
 testdisk
 zip
-unzip
 unrar
 rbw
 timew

@@ -3,9 +3,7 @@ base
 base-devel
 linux
 linux-firmware
-grub
 efibootmgr
-cryptsetup
 zram-generator
 kmscon
 sudo
@@ -32,6 +30,9 @@ wireplumber
 fish
 tmux
 neovim
+tree-sitter-cli
+rust
+unzip
 less
 git
 git-delta

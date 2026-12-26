@@ -133,7 +133,6 @@ def _media_keys() -> list[Key]:
         Key(
             [], "XF86AudioPrev", lazy.spawn("playerctl previous"), desc="Previous track"
         ),
-        Key([MOD, "shift"], "x", lazy.spawn("slock"), desc="Lock screen"),
         Key(
             [],
             "Print",
