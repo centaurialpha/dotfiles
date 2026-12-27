@@ -10,6 +10,7 @@ python-dbus-fast
 python-iwlib
 python-psutil
 python-pulsectl-asyncio
+xcb-util-cursor
 cava
 
 # desktop tools
@@ -21,6 +22,7 @@ nsxiv
 scrot
 xclip
 xdotool
+xcursor-arch-simple
 j4-dmenu-desktop
 gnome-keyring
 pavucontrol
