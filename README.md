@@ -58,11 +58,6 @@ Config and start page live in `~/.config/qutebrowser`. Adblocking needs
 sudo pacman -S python-adblock
 ```
 
-`qb-work` opens a separate work profile (own cookies, history and sessions,
-same config), marked with `work` and Invera colors. Its start page
-`~/.config/qutebrowser/start-work.html` has internal links, so it is not
-versioned; without it the work profile uses `start.html`.
-
 Bookmarks (`bookmarks/urls`) are not versioned. Groups listed in
 `START_PAGE_GROUPS` (titles like `hemara: Status`) show on the start page
 through a generated `bookmarks.js`.

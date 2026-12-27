@@ -34,15 +34,9 @@ LINK = "#7fb4ca"
 
 TERMINAL = "st"
 
-# qb-work starts qutebrowser with its own basedir and this same file
-WORK_PROFILE = "qutebrowser-work" in config.datadir.parts
-
 # General
-# start-work.html holds internal links, so it stays out of the public dotfiles
-# qb-work changes configdir, so pages are found next to this file instead
 HERE = Path(__file__).parent
-work_page = HERE / "start-work.html"
-start_page = work_page if WORK_PROFILE and work_page.exists() else HERE / "start.html"
+start_page = HERE / "start.html"
 
 
 # Bookmark groups shown on the start page, the rest only in completion
@@ -70,7 +64,7 @@ def write_bookmarks_script(urls_file: Path, target: Path) -> None:
 
 # Refreshed on every config load, so new bookmarks show after :config-source
 bookmarks_file = HERE / "bookmarks" / "urls"
-if not WORK_PROFILE and bookmarks_file.exists():
+if bookmarks_file.exists():
     write_bookmarks_script(bookmarks_file, HERE / "bookmarks.js")
 # Served by qutebrowser-start.service: from file:// the service workers of the
 # opened sites fail their first fetch
@@ -149,9 +143,6 @@ c.tabs.indicator.width = 0
 c.tabs.favicons.show = "never"
 c.statusbar.padding = {"top": 4, "bottom": 4, "left": 6, "right": 6}
 c.statusbar.widgets = ["keypress", "search_match", "url", "scroll", "progress"]
-if WORK_PROFILE:
-    c.statusbar.widgets = ["text:work", *c.statusbar.widgets]
-    c.window.title_format = "work: {perc}{current_title}"
 c.completion.height = "30%"
 c.completion.shrink = True
 c.hints.chars = "asdfghjkl"
@@ -238,40 +229,6 @@ c.colors.downloads.start.bg = ACCENT_SOFT
 c.colors.downloads.stop.bg = ACCENT
 c.colors.downloads.error.bg = RED
 
-# Work profile in Invera brand colors, same as the claude-invera status line
-INVERA_GREEN = "#28e384"
-INVERA_BLUE = "#5a7fff"
-# Pure black and bold: dark gray on the brand blue was hard to read
-INK = "#000000"
-WORK_COLORS = {
-    "statusbar.normal.bg": INVERA_BLUE,
-    "statusbar.normal.fg": INK,
-    "statusbar.command.bg": INVERA_BLUE,
-    "statusbar.command.fg": INK,
-    "statusbar.insert.bg": INVERA_GREEN,
-    "statusbar.insert.fg": INK,
-    "statusbar.progress.bg": INVERA_GREEN,
-    "statusbar.url.fg": INK,
-    "statusbar.url.hover.fg": INK,
-    "statusbar.url.success.http.fg": INK,
-    "statusbar.url.success.https.fg": INK,
-    "tabs.selected.odd.bg": INVERA_BLUE,
-    "tabs.selected.odd.fg": INK,
-    "tabs.selected.even.bg": INVERA_BLUE,
-    "tabs.selected.even.fg": INK,
-    "completion.item.selected.bg": INVERA_BLUE,
-    "completion.item.selected.fg": INK,
-    "completion.item.selected.border.top": INVERA_BLUE,
-    "completion.item.selected.border.bottom": INVERA_BLUE,
-    "completion.item.selected.match.fg": INK,
-}
-if WORK_PROFILE:
-    for option, color in WORK_COLORS.items():
-        config.set(f"colors.{option}", color)
-    c.fonts.statusbar = "bold default_size default_family"
-    # Google and Atlassian SSO break without third-party cookies
-    c.content.cookies.accept = "all"
-
 # Search engines, used as "<key> <query>" in :open
 c.url.searchengines = {
     "DEFAULT": "https://duckduckgo.com/?q={}",
@@ -298,7 +255,6 @@ config.bind(
     ",D",
     "config-cycle -p -u *://{url:host}/* colors.webpage.darkmode.enabled true false",
 )
-# Absolute path, qb-work changes configdir
 QUTE_RBW = HERE / "userscripts" / "qute-rbw"
 config.bind(",p", f"spawn --userscript {QUTE_RBW}")
 config.bind(",P", f"spawn --userscript {QUTE_RBW} --password-only")

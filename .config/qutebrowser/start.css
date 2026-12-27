@@ -65,52 +65,6 @@ a:hover, a:focus {
   color: var(--link);
   outline: none;
 }
-/* Work profile: plain columns on the invera wallpaper, aligned with its logo */
-body.work {
-  --link: #5a80ff;
-  display: flex;
-  align-content: flex-start;
-  justify-content: flex-start;
-  gap: 24px;
-  padding: 330px 90px 64px;
-  background: #1d1d1d url("work-bg.jpg") center / cover;
-}
-.work #groups {
-  gap: 24px;
-  justify-content: flex-start;
-}
-.work main,
-.work .panel {
-  width: auto;
-  padding: 20px 24px;
-  background: rgba(255, 255, 255, 0.015);
-  backdrop-filter: none;
-  border: 1px solid rgba(255, 255, 255, 0.035);
-  border-radius: 2px;
-  box-shadow: none;
-}
-.work h1 {
-  margin: 0 0 16px;
-  padding: 0;
-  border: none;
-}
-.work h2 {
-  margin: 0 0 8px;
-  color: #27e384;
-}
-.work .columns {
-  gap: 48px;
-  grid-template-columns: repeat(3, max-content);
-}
-.work a {
-  gap: 32px;
-  padding: 4px 0;
-}
-.work a:hover,
-.work a:focus {
-  background: none;
-  color: var(--link);
-}
 #groups {
   display: flex;
   flex-wrap: wrap;
@@ -153,14 +107,6 @@ h2 {
 .hosts a {
   display: flex;
   gap: 24px;
-}
-/* Mirrors the vertical invera.io mark of the work wallpaper, bottom left */
-.work footer {
-  position: fixed;
-  left: 90px;
-  bottom: 72px;
-  color: var(--muted);
-  font-size: 13px;
 }
 /* Full-width row, so the panels wrap below it */
 header {
