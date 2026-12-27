@@ -98,7 +98,7 @@ xdg-settings set default-web-browser org.qutebrowser.qutebrowser.desktop
 | `mod + shift + Return` | Terminal (st) |
 | `mod + s` | Dropdown terminal |
 | `mod + p` | App launcher |
-| `mod + b` | Browser profile picker (personal or work) |
+| `mod + b` | Browser |
 | `mod + shift + p` | Run command (dmenu) |
 | `mod + c` | Toggle picom |
 | `mod + d` | Toggle docker |
