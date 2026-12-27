@@ -1,15 +1,12 @@
 #!/usr/bin/env bash
 # Writes this session's state for the qtile "claude" widget and signals it to redraw.
-# Usage: claude-state.sh working|waiting|done|end [ACCOUNT]
-# Shared by ~/.claude and ~/.claude-invera; the account comes from CLAUDE_CONFIG_DIR.
+# Usage: claude-state.sh working|waiting|done|end [AGENT]
 [[ -n "$GROK_SESSION_ID" ]] && exit 0
 state=$1
-account=${2:-$(basename "${CLAUDE_CONFIG_DIR:-$HOME/.claude}")}
-account=${account#.claude-}
-[[ "$account" == .claude ]] && account=personal
+agent=${2:-claude}
 id=$(jq -r '.session_id // empty')
 [[ -n "$id" ]] || exit 0
-dir="${XDG_RUNTIME_DIR:-/tmp}/claude-state/$account"
+dir="${XDG_RUNTIME_DIR:-/tmp}/claude-state/$agent"
 mkdir -p "$dir"
 file="$dir/$id"
 

@@ -20,9 +20,5 @@ set -gx PNPM_HOME $HOME/.local/share/pnpm
 fish_add_path --global --path $PNPM_HOME/bin
 # pnpm end
 
-function invclaude
-    env CLAUDE_CONFIG_DIR="$HOME/.claude-invera" claude $argv
-end
-
 # Pi
 fish_add_path --global --path $HOME/.npm-global/bin

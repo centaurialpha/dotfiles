@@ -33,9 +33,6 @@ from custom.widgets.blocks import (
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
 STATE_DIR = RUNTIME / "claude-state"
 USAGE_DIR = RUNTIME / "claude-usage"
-CLAUDE_PERSONAL = "personal"
-CLAUDE_WORK = "invera"
-CLAUDE_WORK_LABEL = "inv"
 CLAUDE_ORANGE = "#d77757"
 CODEX_AQUA = "#7aa89f"
 GROK_VIOLET = "#957fb8"
@@ -47,31 +44,21 @@ SIGNAL_PATH = "/dev/gabox/Claude"
 SIGNAL_INTERFACE = "dev.gabox.Claude"
 
 
-def claude_accounts() -> tuple[str, ...]:
-    """
-    The work account only if its config folder exists
-    """
-    if (Path.home() / f".claude-{CLAUDE_WORK}").is_dir():
-        return (CLAUDE_PERSONAL, CLAUDE_WORK)
-    return (CLAUDE_PERSONAL,)
-
-
 @dataclass(frozen=True, slots=True)
 class Agent:
     """
-    Accounts are the names the hooks write under
+    Its name is also the one the hooks write under
     """
 
     name: str
     color: str
-    accounts: tuple[str, ...]
 
 
-def session_states(account: str) -> list[str]:
+def session_states(agent: str) -> list[str]:
     """
     Recent session states, most urgent first
     """
-    folder = STATE_DIR / account
+    folder = STATE_DIR / agent
     if not folder.is_dir():
         return []
     cutoff = time.time() - STALE
@@ -101,12 +88,12 @@ class UsageWindow:
         return 0 if now >= self.resets_at else self.used
 
 
-def account_usage(account: str) -> list[UsageWindow]:
+def agent_usage(agent: str) -> list[UsageWindow]:
     """
     Usage as written by the statusline script
     """
     try:
-        fields = (USAGE_DIR / account).read_text().split()
+        fields = (USAGE_DIR / agent).read_text().split()
         u5, r5, u7, r7 = (int(field) for field in fields)
     except (FileNotFoundError, ValueError):
         return []
@@ -150,34 +137,21 @@ def usage_markup(windows: list[UsageWindow], now: float) -> str:
     )
 
 
-def agent_status(agent: Agent, account: str) -> str:
-    states = session_states(account)
+def agent_status(agent: Agent) -> str:
+    states = session_states(agent.name)
     styles = {"waiting": colors.fail, "working": agent.color, "done": IDLE}
     squares = "".join(status_icon("■", styles[state]) for state in states)
-    parts = (
-        status_icon(CLAUDE_WORK_LABEL, colors.inactive)
-        if account == CLAUDE_WORK
-        else "",
-        squares,
-        usage_markup(account_usage(account), time.time()),
-    )
+    parts = (squares, usage_markup(agent_usage(agent.name), time.time()))
     text = " ".join(part for part in parts if part)
     return text or status_icon("■", colors.inactive)
 
 
 class AgentBlock(widget.GenPollText):
-    """
-    Click switches account
-    """
-
     def __init__(self, agent: Agent, logo: widget.Image, **config: Any) -> None:
         super().__init__(**config)
         self.agent = agent
         self.logo = logo
-        self.account = agent.accounts[0]
         self._reset_timer: asyncio.TimerHandle | None = None
-        self.add_callbacks({"Button1": self.next_account})
-        logo.add_callbacks({"Button1": self.next_account})
 
     async def _config_async(self) -> None:
         await super()._config_async()
@@ -192,20 +166,14 @@ class AgentBlock(widget.GenPollText):
     def _on_signal(self, _message: Message) -> None:
         self.force_update()
 
-    def next_account(self) -> None:
-        accounts = self.agent.accounts
-        index = accounts.index(self.account)
-        self.account = accounts[(index + 1) % len(accounts)]
-        self.force_update()
-
     def poll(self) -> str:
-        return agent_status(self.agent, self.account)
+        return agent_status(self.agent)
 
     def _paint_logo(self) -> None:
         """
         Agent color with open sessions, dimmed without
         """
-        active = bool(session_states(self.account))
+        active = bool(session_states(self.agent.name))
         self.logo.colour = self.agent.color if active else colors.inactive
         if self.logo.configured:
             self.logo.draw()
@@ -216,7 +184,7 @@ class AgentBlock(widget.GenPollText):
         if self._reset_timer is not None:
             self._reset_timer.cancel()
         now = time.time()
-        windows = account_usage(self.account)
+        windows = agent_usage(self.agent.name)
         upcoming = [w.resets_at for w in windows if w.resets_at > now]
         self._reset_timer = (
             self.timeout_add(min(upcoming) - now + 1, self.force_update)
@@ -253,9 +221,9 @@ def make_agents() -> list[_Widget]:
     Only the agents installed on this machine
     """
     agents = (
-        Agent("claude", CLAUDE_ORANGE, claude_accounts()),
-        Agent("codex", CODEX_AQUA, ("codex",)),
-        Agent("grok", GROK_VIOLET, ("grok",)),
+        Agent("claude", CLAUDE_ORANGE),
+        Agent("codex", CODEX_AQUA),
+        Agent("grok", GROK_VIOLET),
     )
     return [
         part
