@@ -72,6 +72,8 @@ grep -hvE '^\s*(#|$)' "${lists[@]}" | sort -u | paru -Syu --needed -
 sudo systemctl enable dhcpcd iwd tlp tlp-pd sshd systemd-timesyncd tailscaled paccache.timer
 
 $work && sudo systemctl enable pritunl-client
+sudo install -Dm644 "$dir/30-touchpad.conf" /etc/X11/xorg.conf.d/30-touchpad.conf
+
 if pacman -Q docker &>/dev/null; then
     sudo usermod -aG docker "$USER"
     sudo install -Dm644 "$dir/49-docker.rules" /etc/polkit-1/rules.d/49-docker.rules
