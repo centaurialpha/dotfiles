@@ -18,11 +18,9 @@ wireguard-tools
 sshfs
 wget
 
-# audio and bluetooth
+# audio
 pipewire-audio
 alsa-utils
-bluez
-bluez-utils
 
 # shell and cli
 dash

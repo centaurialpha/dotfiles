@@ -69,7 +69,7 @@ install_paru
 
 grep -hvE '^\s*(#|$)' "${lists[@]}" | sort -u | paru -Syu --needed -
 
-sudo systemctl enable dhcpcd iwd tlp tlp-pd sshd systemd-timesyncd tailscaled paccache.timer
+sudo systemctl enable dhcpcd iwd bluetooth tlp tlp-pd sshd systemd-timesyncd tailscaled paccache.timer
 
 $work && sudo systemctl enable pritunl-client
 sudo install -Dm644 "$dir/30-touchpad.conf" /etc/X11/xorg.conf.d/30-touchpad.conf

@@ -26,6 +26,8 @@ pipewire-alsa
 pipewire-jack
 pipewire-pulse
 wireplumber
+bluez
+bluez-utils
 
 # shell and cli
 fish
