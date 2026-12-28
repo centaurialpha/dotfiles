@@ -60,12 +60,8 @@ def make_bar(items: list[_Widget]) -> bar.Bar:
 
 
 def _primary_top() -> list[_Widget]:
-    # With the monitor plugged in, the laptop bar shows these
-    laptop_only = (
-        [*make_display(), *make_battery(notify=True)]
-        if connected_monitors() < 2
-        else []
-    )
+    # With the monitor plugged in, the laptop bar shows the brightness
+    laptop_only = make_display() if connected_monitors() < 2 else []
     return [
         *make_arch(),
         *make_layout_icon(),
@@ -79,6 +75,7 @@ def _primary_top() -> list[_Widget]:
         *make_docker(),
         *make_agents(),
         *laptop_only,
+        *make_battery(notify=True),
         *make_music(),
         *make_volume(),
         *make_tray(),
@@ -105,7 +102,7 @@ def _laptop_top() -> list[_Widget]:
         *make_clock(),
         widget.Spacer(),
         *make_display(),
-        *make_battery(notify=True),
+        *make_battery(notify=False),
         *make_tray(),
     ]
 

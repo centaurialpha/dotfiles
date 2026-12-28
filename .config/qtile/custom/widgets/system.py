@@ -1,6 +1,14 @@
+from pathlib import Path
+
 from dbus_fast import Message
+from libqtile.core.manager import Qtile
 from libqtile.lazy import lazy
+from libqtile.utils import send_notification
 from libqtile.widget.base import _Widget
+from libqtile.widget.battery import (
+    BatteryState,
+    BatteryStatus,
+)
 from qtile_extras import widget
 
 from custom.hardware import (
@@ -23,6 +31,11 @@ from custom.widgets.dbus import watch_properties
 
 SYSTEM_MONITOR = "st -e btop"
 UPOWER_DISPLAY_DEVICE = "/org/freedesktop/UPower/devices/DisplayDevice"
+
+# Same start and stop as /etc/tlp.d/10-battery.conf, TLP restores them on boot
+CHARGE_LIMITED = (75, 80)
+CHARGE_FULL = (0, 100)
+CHARGE_FULL_COLOUR = "#ffa066"
 
 
 def make_temperature() -> list[_Widget]:
@@ -133,9 +146,42 @@ def make_system() -> list[_Widget]:
     ]
 
 
+def charge_threshold(edge: str) -> Path:
+    supply = Path("/sys/class/power_supply") / battery_name()
+    return supply / f"charge_control_{edge}_threshold"
+
+
+def charges_to_full() -> bool:
+    """
+    False also on machines without charge limits
+    """
+    end = charge_threshold("end")
+    return end.exists() and int(end.read_text()) == CHARGE_FULL[1]
+
+
+def toggle_full_charge(qtile: Qtile) -> None:
+    """
+    Writable without sudo thanks to the udev rules of the qtile package
+    """
+    limits = CHARGE_LIMITED if charges_to_full() else CHARGE_FULL
+    try:
+        for edge, value in zip(("start", "end"), limits, strict=True):
+            path = charge_threshold(edge)
+            if path.exists():
+                path.write_text(str(value))
+    except OSError as error:
+        send_notification("Battery", f"Could not change the limit: {error.strerror}")
+        return
+    send_notification("Battery", f"Charging up to {limits[1]}%")
+    for block in qtile.widgets_map.values():
+        if isinstance(block, BatteryBlock):
+            block.force_update()
+
+
 class BatteryBlock(widget.Battery):
     """
-    Redraws on UPower changes instead of polling
+    Redraws on UPower changes instead of polling, orange while the charge limit
+    is off
     """
 
     async def _config_async(self) -> None:
@@ -145,14 +191,23 @@ class BatteryBlock(widget.Battery):
     def _on_change(self, _message: Message) -> None:
         self.force_update()
 
+    def build_string(self, status: BatteryStatus) -> str:
+        text = super().build_string(status)
+        plugged = status.state != BatteryState.DISCHARGING
+        if self.layout is not None and plugged and charges_to_full():
+            self.layout.colour = CHARGE_FULL_COLOUR
+        return text
+
 
 def make_battery(notify: bool) -> list[_Widget]:
     """
-    notify warns below 10%
+    notify warns below 10%, clicking toggles between the charge limit and 100%
     """
+    on_click = {"Button1": lazy.function(toggle_full_charge)}
     return [
         BatteryBlock(
             battery=battery_name(),
+            mouse_callbacks=on_click,
             show_short_text=False,
             **icon_block(colors.device),
             format="{char}",
@@ -170,6 +225,7 @@ def make_battery(notify: bool) -> list[_Widget]:
         ),
         BatteryBlock(
             battery=battery_name(),
+            mouse_callbacks=on_click,
             show_short_text=False,
             decorations=right_deco(),
             padding=BLOCK_PADDING,
