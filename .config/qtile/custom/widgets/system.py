@@ -122,6 +122,11 @@ class GpuBlock(widget.NvidiaSensors):
     Temperature while the GPU is in use, without waking it up to ask
     """
 
+    def _get_sensors_data(self, command: str) -> list[list[str]]:
+        # nvidia-smi prints decimals since 620 and the parent only parses integers
+        rows = super()._get_sensors_data(command)
+        return [[str(round(float(value))) for value in row] for row in rows]
+
     def poll(self) -> str:
         if nvidia_asleep():
             return "off"
