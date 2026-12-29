@@ -1,3 +1,6 @@
 # hardware
 intel-ucode
 intel-media-driver
+nvidia-open
+nvidia-utils
+nvidia-prime
