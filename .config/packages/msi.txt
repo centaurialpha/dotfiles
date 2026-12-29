@@ -4,3 +4,5 @@ intel-media-driver
 nvidia-open
 nvidia-utils
 nvidia-prime
+linux-headers
+msi-ec-dkms-git

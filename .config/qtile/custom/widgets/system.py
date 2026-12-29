@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from dbus_fast import Message
@@ -220,11 +221,11 @@ class BatteryBlock(widget.Battery):
 def make_battery(notify: bool) -> list[_Widget]:
     """
     notify warns below 10%, clicking toggles between the charge limit and 100%
-    on machines that support it
+    where qtile can write it
     """
     on_click = (
         {"Button1": lazy.function(toggle_full_charge)}
-        if charge_threshold("end").exists()
+        if os.access(charge_threshold("end"), os.W_OK)
         else {}
     )
     return [
