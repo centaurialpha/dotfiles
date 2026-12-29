@@ -8,7 +8,6 @@ yarn
 lua-language-server
 
 # containers and vms
-polkit
 docker
 docker-buildx
 docker-compose

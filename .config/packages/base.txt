@@ -10,6 +10,7 @@ sudo
 pacman-contrib
 tlp
 tlp-pd
+polkit
 brightnessctl
 
 # network
