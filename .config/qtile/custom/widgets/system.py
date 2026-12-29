@@ -15,6 +15,7 @@ from custom.hardware import (
     battery_name,
     cpu_sensor_tag,
     has_nvidia,
+    nvidia_asleep,
 )
 from custom.theme import (
     ICON_FONT,
@@ -116,6 +117,17 @@ def make_cpu() -> list[_Widget]:
     ]
 
 
+class GpuBlock(widget.NvidiaSensors):
+    """
+    Temperature while the GPU is in use, without waking it up to ask
+    """
+
+    def poll(self) -> str:
+        if nvidia_asleep():
+            return "off"
+        return super().poll() or "n/a"
+
+
 def make_gpu() -> list[_Widget]:
     """
     Empty on machines without NVIDIA
@@ -127,8 +139,9 @@ def make_gpu() -> list[_Widget]:
             text="GPU",
             **icon_block(colors.system),
         ),
-        widget.NvidiaSensors(
-            update_interval=5.0,
+        GpuBlock(
+            # Longer than the GPU idle timeout, or polling would keep it awake
+            update_interval=30,
             decorations=right_deco(),
             padding=BLOCK_PADDING,
         ),
@@ -202,8 +215,13 @@ class BatteryBlock(widget.Battery):
 def make_battery(notify: bool) -> list[_Widget]:
     """
     notify warns below 10%, clicking toggles between the charge limit and 100%
+    on machines that support it
     """
-    on_click = {"Button1": lazy.function(toggle_full_charge)}
+    on_click = (
+        {"Button1": lazy.function(toggle_full_charge)}
+        if charge_threshold("end").exists()
+        else {}
+    )
     return [
         BatteryBlock(
             battery=battery_name(),

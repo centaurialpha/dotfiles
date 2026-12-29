@@ -18,6 +18,16 @@ def has_nvidia() -> bool:
     return Path("/sys/module/nvidia").exists()
 
 
+def nvidia_asleep() -> bool:
+    """
+    Reads sysfs, nvidia-smi would wake the GPU up
+    """
+    devices = Path("/sys/module/nvidia/drivers/pci:nvidia").glob(
+        "0000:*/power/runtime_status"
+    )
+    return any(status.read_text().strip() == "suspended" for status in devices)
+
+
 @cache
 def battery_name() -> str:
     """
